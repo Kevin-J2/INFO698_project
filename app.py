@@ -409,14 +409,24 @@ def render_intro():
                 These messages often pretend to come from trusted people, schools, companies, or apps.
                 <br><br>
                 Your mission is to examine each case carefully, look for warning signs, and identify the
-                biggest suspicious clue. Every correct answer earns you a point and helps you rise through
-                the detective ranks.
+                biggest suspicious clue.
+                <br><br>
+                <strong>Story Mode:</strong> Work through the original case files, story checkpoints, and
+                final boss case. Each correct answer adds 1 point to your story score and helps you unlock
+                detective promotions and badges as you progress through the investigation.
+                <br><br>
+                <strong>Time Crunch:</strong> Race through as many cases as you can in 5 minutes for extra
+                practice. Correct answers award points based on difficulty
+                (Easy: 100, Medium: 250, Hard: 500), and your streak multiplier can boost your score up to 5x.
+                <br><br>
+                After you complete Story Mode, use Time Crunch to get more practice, improve your speed,
+                and climb the leaderboard.
             </div>
         </div>
     </body>
     </html>
     """
-    components.html(intro_html, height=260, scrolling=False)
+    components.html(intro_html, height=430, scrolling=False)
 
 
 def render_message_html(msg):
