@@ -13,7 +13,7 @@ st.set_page_config(page_title="The Phishing Files", page_icon="🕵️", layout=
 STORY_MODE_CASES = all_messages[:30]
 TIME_CRUNCH_CASES = all_messages
 
-# ---------- BOSS CASE ----------
+# Boss case
 boss_case = {
     "id": 999,
     "type": "email",
@@ -44,7 +44,7 @@ Failure to complete this review today may result in restricted access to classro
     "explanation": "This message uses fear and urgency while directing the user to a suspicious domain that does not match the official school district domain."
 }
 
-# ---------- STORY / TEAM CHATTER ----------
+# Story mode chats from team
 story_events = {
     0: {
         "title": "Mission Briefing",
@@ -97,7 +97,7 @@ story_events = {
     }
 }
 
-# ---------- PAGE STYLING ----------
+# Page formating and styling
 st.markdown(
     """
     <style>
@@ -188,7 +188,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------- HELPER FUNCTIONS ----------
+# Helper functions
 def get_badge(score):
     if score >= 31:
         return 5, "🏆 Lead Detective"
@@ -409,24 +409,14 @@ def render_intro():
                 These messages often pretend to come from trusted people, schools, companies, or apps.
                 <br><br>
                 Your mission is to examine each case carefully, look for warning signs, and identify the
-                biggest suspicious clue.
-                <br><br>
-                <strong>Story Mode:</strong> Work through the original case files, story checkpoints, and
-                final boss case. Each correct answer adds 1 point to your story score and helps you unlock
-                detective promotions and badges as you progress through the investigation.
-                <br><br>
-                <strong>Time Crunch:</strong> Race through as many cases as you can in 5 minutes for extra
-                practice. Correct answers award points based on difficulty
-                (Easy: 100, Medium: 250, Hard: 500), and your streak multiplier can boost your score up to 5x.
-                <br><br>
-                After you complete Story Mode, use Time Crunch to get more practice, improve your speed,
-                and climb the leaderboard.
+                biggest suspicious clue. Every correct answer earns you a point and helps you rise through
+                the detective ranks.
             </div>
         </div>
     </body>
     </html>
     """
-    components.html(intro_html, height=430, scrolling=False)
+    components.html(intro_html, height=260, scrolling=False)
 
 
 def render_message_html(msg):
@@ -876,7 +866,7 @@ def render_ending(final_score, total_cases, final_badge):
     """
     components.html(html, height=340, scrolling=False)
 
-# ---------- SCORING HELPERS ----------
+# Scoring helper
 def get_base_points(difficulty):
     difficulty = difficulty.lower()
 
@@ -895,7 +885,7 @@ def get_base_points(difficulty):
 def get_streak_multiplier(streak):
     return min(streak + 1, 5)
 
-# ---------- REVIEW HELPERS ----------
+# Review helper
 def render_review_summary(case_results, block_end, streak):
     block_start = max(1, block_end - 4)
 
@@ -1218,10 +1208,10 @@ def start_time_crunch_mode():
     st.session_state.time_crunch_results_open = False
 
 
-# ---------- SESSION STATE ----------
+# Session
 initialize_session_state()
     
-# ---------- HEADER ----------
+# Header
 st.markdown('<div class="game-title">🕵️ The Phishing Files</div>', unsafe_allow_html=True)
 st.markdown(
     """
@@ -1232,7 +1222,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------- INTRO / START SCREEN ----------
+# Intro screen
 if not st.session_state.game_started:
     render_intro()
     st.write("")
@@ -1268,7 +1258,7 @@ if not st.session_state.game_started:
 total_regular_cases = len(STORY_MODE_CASES)
 total_playable_cases = total_regular_cases + 1
 
-# ---------- TIME CRUNCH END SCREEN ----------
+# End screen for time crunch
 if st.session_state.game_mode == "time_crunch" and st.session_state.time_crunch_active:
     remaining_time = get_time_crunch_remaining_seconds()
 
@@ -1290,7 +1280,7 @@ if st.session_state.game_mode == "time_crunch":
         finalize_time_crunch_run()
         st.rerun()
 
-# ---------- END OF GAME ----------
+# End of game 
 if st.session_state.current_question > total_regular_cases:
     final_score = st.session_state.score
     _, final_badge = get_badge(final_score)
@@ -1342,7 +1332,7 @@ if st.session_state.current_question > total_regular_cases:
         st.rerun()
     st.stop()
 
-# ---------- STORY SCREEN ----------
+# Story mode screen
 current_index = st.session_state.current_question
 if st.session_state.show_story and current_index in story_events:
     render_story_event(current_index, st.session_state.score, max(current_index, 1))
@@ -1352,7 +1342,7 @@ if st.session_state.show_story and current_index in story_events:
         st.rerun()
     st.stop()
 
-# ---------- REVIEW SCREEN ----------
+# Review screen
 if st.session_state.show_review:
     render_review_summary(
         case_results=st.session_state.case_results,
@@ -1367,7 +1357,7 @@ if st.session_state.show_review:
 
     st.stop()
 
-# ---------- BOSS INTRO SCREEN ----------
+# Intro screen for boss case
 if current_index == total_regular_cases and st.session_state.show_boss_intro:
     st.error("🚨 BOSS THREAT DETECTED")
     st.warning("The attackers have launched their most convincing phishing message yet.")
@@ -1378,7 +1368,7 @@ if current_index == total_regular_cases and st.session_state.show_boss_intro:
         st.rerun()
     st.stop()
 
-# ---------- CHOOSE CURRENT CASE ----------
+# Selecting current case
 if st.session_state.game_mode == "time_crunch":
     is_boss_case = False
 
@@ -1391,7 +1381,7 @@ else:
     is_boss_case = current_index == total_regular_cases
     current_msg = boss_case if is_boss_case else STORY_MODE_CASES[current_index]
 
-# ---------- MAIN LAYOUT ----------
+# Main layout
 main_col, side_col = st.columns([3, 1])
 
 with side_col:
